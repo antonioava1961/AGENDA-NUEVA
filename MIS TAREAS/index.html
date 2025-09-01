@@ -1,0 +1,354 @@
+<html>
+    <head>
+        <base href="." /><title>MARYACV LISTA DE TAREAS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #ffffff;
+        }
+        .banner {
+            background: #00008B;
+            color: rgb(250, 245, 245);
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .task-container {
+            background: #00008B;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(241, 240, 240, 0.1);
+        }
+        .task-input {
+            width: 60%;
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .task-time {
+            width: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .task-date {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .add-btn {
+            background: #1505f5;
+            color: white;
+        }
+        .reset-btn {
+            background: #ff9800;
+            color: white;
+        }
+        .delete-btn {
+            background: #1404f3;
+            color: white;
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f8f8;
+            border-radius: 5px;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            color: #f3eded;
+            padding: 25px;
+            background-color: #00008B;
+            border-radius: 15px;
+
+        }
+        .support-section {
+            background: #00008B;
+            color: rgb(250, 245, 245);
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .paypal-btn {
+            background-color: #0070ba;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .ai-section {
+            background: #00008B;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        #chat-window {
+            height: 300px;
+            overflow-y: scroll;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: white;
+            color: black;
+        }
+        .chat-input-area {
+            display: flex;
+            margin-top: 10px;
+        }
+        #ai-prompt {
+            flex-grow: 1;
+            margin-right: 10px;
+            width: 70%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .user-message {
+            text-align: right;
+            margin: 5px;
+            padding: 8px;
+            background-color: #dcf8c6;
+            border-radius: 10px;
+            display: inline-block;
+            max-width: 80%;
+        }
+        .ai-message {
+            text-align: left;
+            margin: 5px;
+            padding: 8px;
+            background-color: #f1f0f0;
+            border-radius: 10px;
+            display: inline-block;
+            max-width: 80%;
+        }
+        .clear-chat-btn {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .banner h1 {
+                font-size: 1.5em;
+            }
+            .task-container div, .chat-input-area {
+                display: flex;
+                flex-direction: column;
+            }
+            .task-input, .task-date, .task-time, #ai-prompt {
+                width: 100%;
+                margin: 5px 0;
+                box-sizing: border-box; /* Ensures padding doesn't add to width */
+            }
+            .task-container button, .chat-input-area button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .task-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .task-item span {
+                margin: 5px 0 !important;
+            }
+            .task-item button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+        
+    </style>
+    </head>
+    <body>
+        <div class="banner">
+            <h1><img src="img/logo.png" alt="Logo" style="height: 100px; width: 100px; margin-right: 15px; vertical-align: middle; border-radius: 50%; object-fit: cover;">MARYACV LISTA DE TAREAS</h1>
+        </div>
+        <div class="support-section">
+            <p>Si esta aplicación te es útil, considera apoyar a los creadores.</p>
+            <a href="https://paypal.me/GerardoVazquezalfaro" target="_blank" class="paypal-btn">Apoyar con PayPal</a>
+        </div>
+    
+        
+    
+        <div class="task-container">
+            <div>
+                <input type="text" class="task-input" id="taskInput" placeholder="Nueva tarea...">
+                <input type="date" class="task-date" id="taskDate">
+                <input type="time" class="task-time" id="taskTime">
+                <button class="add-btn" onclick="addTask()">Agregar</button>
+                <button class="reset-btn" onclick="resetTasks()">Reset</button>
+            </div>
+            <div id="taskList"></div>
+        </div>
+        <div class="ai-section">
+            <h2>Asistente de IA</h2>
+            <div id="chat-window">
+                <!-- Chat messages will be appended here -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="ai-prompt" placeholder="¿En qué te puedo ayudar?">
+                <button onclick="getAiResponse()">Enviar</button>
+                <button onclick="clearChat()" class="clear-chat-btn">Limpiar Chat</button>
+            </div>
+        </div>
+    
+        <div class="copyright">
+            <p>© 2024 Antonio AVA. Todos los derechos reservados.</p>
+            <br>
+            <p>WhatsApp +506 72358972</p>
+        </div>
+    
+    <script>
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    
+    function addTask() {
+        const taskInput = document.getElementById('taskInput');
+        const taskDate = document.getElementById('taskDate');
+        const taskTime = document.getElementById('taskTime');
+        
+        if (taskInput.value.trim() === '') return;
+    
+        const task = {
+            id: Date.now(),
+            text: taskInput.value,
+            date: taskDate.value,
+            time: taskTime.value
+        };
+    
+        tasks.push(task);
+        saveTasks();
+        renderTasks();
+        taskInput.value = '';
+        taskDate.value = '';
+        taskTime.value = '';
+    }
+    
+    function deleteTask(id) {
+        tasks = tasks.filter(task => task.id !== id);
+        saveTasks();
+        renderTasks();
+    }
+    
+    function resetTasks() {
+        tasks = [];
+        localStorage.removeItem('tasks');
+        
+        renderTasks();
+    }
+    
+    function saveTasks() {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+    
+    function renderTasks() {
+        const taskList = document.getElementById('taskList');
+        taskList.innerHTML = '';
+    
+        tasks.forEach(task => {
+            const taskElement = document.createElement('div');
+            taskElement.className = 'task-item';
+            taskElement.innerHTML = `
+                <span style="flex-grow: 1;">${task.text}</span>
+                <span style="margin: 0 10px;">${task.date}</span>
+                <span style="margin: 0 10px;">${task.time}</span>
+                <button class="delete-btn" onclick="deleteTask(${task.id})">Borrar</button>
+            `;
+            taskList.appendChild(taskElement);
+        });
+    }
+    
+    // Evento para agregar tarea con Enter
+    document.getElementById('taskInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            addTask();
+        }
+    });
+    
+        // Cargar tareas al iniciar
+    renderTasks();
+
+    async function getAiResponse() {
+        const promptInput = document.getElementById('ai-prompt');
+        const chatWindow = document.getElementById('chat-window');
+        const userPrompt = promptInput.value;
+
+        if (userPrompt.trim() === '') {
+            return; // No hacer nada si la entrada está vacía
+        }
+
+        // Mostrar mensaje del usuario
+        const userMessageDiv = document.createElement('div');
+        userMessageDiv.className = 'user-message';
+        userMessageDiv.textContent = userPrompt;
+        chatWindow.appendChild(userMessageDiv);
+
+        // Limpiar el campo de entrada
+        promptInput.value = '';
+        chatWindow.scrollTop = chatWindow.scrollHeight; // Desplazarse hacia abajo
+
+        // Mostrar mensaje de "Pensando..."
+        const thinkingMessageDiv = document.createElement('div');
+        thinkingMessageDiv.className = 'ai-message';
+        thinkingMessageDiv.textContent = 'Pensando...';
+        chatWindow.appendChild(thinkingMessageDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight; // Desplazarse hacia abajo
+
+        try {
+            const response = await fetch('/.netlify/functions/getAiResponse', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ prompt: userPrompt })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Error del servidor: ${response.status} ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            const aiResponse = data.response;
+
+            // Actualizar el mensaje de "Pensando..." con la respuesta real
+            thinkingMessageDiv.textContent = aiResponse;
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Desplazarse hacia abajo
+
+        } catch (error) {
+            console.error('Error al contactar la función de IA:', error);
+            thinkingMessageDiv.textContent = 'Hubo un error al procesar tu solicitud. Por favor, inténtalo de nuevo.';
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Desplazarse hacia abajo
+        }
+    }
+
+    function clearChat() {
+        const chatWindow = document.getElementById('chat-window');
+        chatWindow.innerHTML = '';
+    }
+    </script>
+    </body>
+    </html>
